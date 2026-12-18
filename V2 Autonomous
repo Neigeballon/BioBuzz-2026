@@ -28,12 +28,10 @@ public class MecanumAutonomous extends OpMode {
     private DcMotor RBD = null;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftIntake = null;
-    private CRServo rightIntake = null;
     private CRServo windmill = null;
     //public int steps = 0;
-    private ElapsedTime stateTimer = new ElapsedTime();
-    public final int LAUNCHER_TARGET_VELOCITY = 1355;
+    private final ElapsedTime stateTimer = new ElapsedTime();
+    public final int LAUNCHER_TARGET_VELOCITY = 1340;
 
     @Override
     public void init() {
@@ -43,8 +41,6 @@ public class MecanumAutonomous extends OpMode {
         RFD = hardwareMap.get(DcMotor.class, "right_front_drive");
         RBD = hardwareMap.get(DcMotor.class, "right_back_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
-        leftIntake = hardwareMap.get(CRServo.class, "left_intake_servo");
-        rightIntake = hardwareMap.get(CRServo.class, "right_intake_servo");
         windmill = hardwareMap.get(CRServo.class, "windmill");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
 
@@ -82,7 +78,7 @@ public class MecanumAutonomous extends OpMode {
         switch (currentState) {
             case FIRST:
                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-                if (stateTimer.seconds() > 5.0) {
+                if (stateTimer.seconds() > 4.0) {
                     stateTimer.reset();
                     currentState = AutonState.SECOND;
                 }
@@ -103,10 +99,8 @@ public class MecanumAutonomous extends OpMode {
                 }
                 break;
             case FOURTH:
-                if (stateTimer.seconds() > 2.0) {
+                if (stateTimer.seconds() > 0.5) {
                     intake.setPower(1.0);
-                    leftIntake.setPower(1.0);
-                    rightIntake.setPower(1.0);
                     stateTimer.reset();
                     currentState = AutonState.FIFTH;
                 }
@@ -115,8 +109,6 @@ public class MecanumAutonomous extends OpMode {
                 if (stateTimer.seconds() > 6.0) {
                     launcher.setVelocity(0);
                     intake.setPower(0);
-                    leftIntake.setPower(0);
-                    rightIntake.setPower(0);
                     LFD.setPower(-1.0);
                     LBD.setPower(-1.0);
                     RFD.setPower(-1.0);
@@ -146,7 +138,7 @@ public class MecanumAutonomous extends OpMode {
                 }
                 break;
             case EIGHTH:
-                if (stateTimer.seconds() > 0.35) {
+                if (stateTimer.seconds() > 0.5) {
                     LFD.setPower(0);
                     LBD.setPower(0);
                     RFD.setPower(0);
